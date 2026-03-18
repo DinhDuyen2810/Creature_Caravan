@@ -1,0 +1,1109 @@
+﻿/* ===== CREATURE CARAVAN - COMPLETE GAME STYLES ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    font-family: 'Segoe UI', Tahoma, Geneva, sans-serif;
+    background: #0a0a1a;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* ===== STARTUP SCREEN ===== */
+.startup-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+/* Background image fills entire screen */
+.startup-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+    display: block;
+}
+
+/* Dark overlay so text is readable */
+.startup-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(10, 10, 30, 0.70) 0%,
+        rgba(102, 78, 162, 0.65) 100%
+    );
+    z-index: 1;
+}
+
+/* Content panel floats over the background */
+.startup-content {
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: clamp(20px, 3vh, 40px) clamp(24px, 3vw, 48px);
+    border-radius: clamp(12px, 1.5vw, 20px);
+    text-align: center;
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    max-width: min(480px, 90vw);
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.startup-content h1 {
+    font-size: clamp(1.6em, 4vw, 3em);
+    margin-bottom: 0.3em;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(102, 126, 234, 0.9);
+    letter-spacing: 0.04em;
+}
+
+.startup-content p {
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0.4em 0;
+    font-size: clamp(0.8em, 1.5vw, 1em);
+}
+
+.selector-group {
+    margin: clamp(12px, 2vh, 25px) 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 1vh, 12px);
+}
+
+.selector-group h3 {
+    color: rgba(255, 255, 255, 0.95);
+    font-size: clamp(0.85em, 1.3vw, 1.1em);
+    font-weight: 600;
+    margin: 0;
+}
+
+.button-group {
+    display: flex;
+    gap: clamp(6px, 1vw, 10px);
+    justify-content: center;
+}
+
+.mode-btn {
+    padding: clamp(8px, 1.2vh, 12px) clamp(16px, 2vw, 25px);
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    font-size: clamp(11px, 1.2vw, 14px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    flex: 1;
+    max-width: 150px;
+}
+
+.mode-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.mode-btn.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-color: #667eea;
+}
+
+.player-count-selector {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: clamp(4px, 0.8vw, 8px);
+}
+
+.count-btn {
+    padding: clamp(8px, 1.2vh, 12px);
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    font-size: clamp(11px, 1.2vw, 14px);
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.count-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.count-btn.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border-color: #667eea;
+}
+
+#difficultySelector select {
+    padding: clamp(8px, 1.2vh, 12px);
+    font-size: clamp(13px, 1.3vw, 16px);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    cursor: pointer;
+    color: #fff;
+    background: rgba(30, 30, 60, 0.8);
+    width: 100%;
+}
+
+.btn-start {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    padding: clamp(10px, 1.5vh, 14px) clamp(30px, 4vw, 50px);
+    border: none;
+    border-radius: 10px;
+    font-size: clamp(14px, 1.6vw, 18px);
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: clamp(12px, 2vh, 20px);
+    transition: all 0.3s;
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+}
+
+.btn-start:hover {
+    transform: scale(1.05);
+    box-shadow: 0 12px 30px rgba(102, 126, 234, 0.6);
+}
+
+/* ===== GAME SCREEN ===== */
+.game-screen {
+    display: grid;
+    grid-template-rows: 5% 45% 1fr;
+    height: 100vh;
+    width: 100%;
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 100%);
+    gap: 0.4%;
+    padding: 0.4%;
+}
+
+/* ===== ROW 1: HEADER ===== */
+.header-row {
+    grid-column: 1 / -1;
+    background: rgba(0, 0, 0, 0.7);
+    border-bottom: 2px solid #667eea;
+    padding: 0.5% 1.2%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 2%;
+    overflow: hidden;
+}
+
+.header-row h1 {
+    font-size: clamp(0.85em, 1.5vw, 1.5em);
+    color: #667eea;
+    margin: 0;
+    flex: 1;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#roundInfo {
+    font-size: clamp(0.7em, 1vw, 0.9em);
+    color: #aaa;
+    padding: 0.3em 0.8em;
+    background: rgba(102, 126, 234, 0.15);
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.btn-menu {
+    padding: 0.4em 1em;
+    background: rgba(102, 126, 234, 0.3);
+    color: #667eea;
+    border: 1px solid #667eea;
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: clamp(0.7em, 1vw, 0.9em);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.btn-menu:hover {
+    background: rgba(102, 126, 234, 0.5);
+    transform: translateY(-1px);
+}
+
+/* ===== ROW 2: MIDDLE ROW (45% HEIGHT) ===== */
+.middle-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 14% 1fr;
+    gap: 0.4%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* ===== LEFT COLUMN: PLAYER INFO ===== */
+.player-info-container {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #667eea;
+    border-radius: 6px;
+    padding: 0.5%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.players-scroll {
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+    min-height: 0;
+}
+
+.players-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+}
+
+/* Each player box has FIXED height so it does not grow when content changes */
+.player-box {
+    background: rgba(102, 126, 234, 0.12);
+    border: 1px solid #667eea;
+    border-radius: 4px;
+    padding: 0.4em 0.5em;
+    font-size: clamp(9px, 0.9vw, 13px);
+    line-height: 1.2;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.player-box.active {
+    border: 2px solid #ffd700;
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.player-name {
+    font-weight: 600;
+    color: #667eea;
+    font-size: 1em;
+    margin-bottom: 0.25em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Resource grid: 2 columns, fixed height cells */
+.player-resources {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 0.25em;
+}
+
+/* 3 cột cho panel mới */
+.player-resources-3col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 0.25em;
+}
+
+.resource-item {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 1px 3px;
+    background: rgba(50, 50, 100, 0.2);
+    border-radius: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    height: 1.6em;
+    min-width: 0;
+}
+
+.player-dice-section {
+    font-size: 0.75em;
+    padding: 2px;
+    background: rgba(50, 50, 100, 0.15);
+    border-radius: 2px;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Fixed width container so dice area never shifts layout */
+.player-dice-display {
+    display: flex;
+    gap: 1px;
+    justify-content: center;
+    font-size: 3em;
+    width: 100%;
+    overflow: hidden;
+}
+
+.fixed-dice-width {
+    max-width: 100%;
+}
+
+.dice-symbol-small {
+    flex: 0 0 calc(100% / 6 - 2px);
+    text-align: center;
+    transition: opacity 0.2s;
+    line-height: 1;
+}
+
+.dice-symbol-small.used {
+    opacity: 0.3;
+}
+
+/* ===== RIGHT COLUMN: MAP ===== */
+.map-container {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #667eea;
+    border-radius: 6px;
+    padding: 0.5%;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+#mapCanvas {
+    width: 100%;
+    height: 100%;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    background: linear-gradient(135deg, rgba(50,50,100,0.3), rgba(30,30,60,0.3));
+    border-radius: 4px;
+    display: block;
+}
+
+/* ===== ROW 3 + 4: COMBINED WRAPPER ===== */
+.action-hand-wrapper {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Main flex: left panel (actions + hand) | right panel (summoned) */
+.main-game-flex {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
+    gap: 0.6%;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Left: fixed ratio relative to total width */
+.main-left {
+    display: flex;
+    flex-direction: column;
+    width: 55%;
+    min-width: 0;
+    flex-shrink: 0;
+    gap: 0.6%;
+    overflow: hidden;
+}
+
+/* ===== ACTION ROW (roll + dice + shop) ===== */
+.action-row-3 {
+    display: grid;
+    grid-template-columns: 7% 11% 1fr;
+    gap: 0.6%;
+    height: 35%;
+    flex-shrink: 0;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1.5px solid #667eea;
+    border-radius: 8px;
+    padding: 0.5% 0.6%;
+    overflow: hidden;
+}
+
+.action-col {
+    background: rgba(102, 126, 234, 0.08);
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    border-radius: 6px;
+    padding: 0.4%;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    overflow: hidden;
+    min-height: 0;
+    min-width: 0;
+}
+
+/* Column 1: Roll + End buttons */
+.roll-col {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-roll {
+    width: 85%;
+    flex: 0 0 55%;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: 2px solid #ffd700;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    overflow: hidden;
+}
+
+.btn-end-turn {
+    width: 85%;
+    flex: 0 0 38%;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: 2px solid #ffd700;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.btn-roll:hover, .btn-end-turn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #ffd700;
+}
+
+.btn-roll:disabled, .btn-end-turn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.roll-icon {
+    font-size: clamp(1em, 2vw, 1.8em);
+    line-height: 1;
+}
+
+.roll-text, .end-turn-text {
+    font-size: clamp(0.5em, 0.9vw, 0.75em);
+    font-weight: 700;
+}
+
+/* Column 2: Dice area - stable 3x3 grid (6 real + 3 bonus) */
+.dice-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.dice-area {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2px;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.dice-item {
+    width: 90%;
+    height: 75%;
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(1em, 2vw, 2em);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'Arial Unicode MS', 'Segoe UI Symbol', sans-serif;
+    line-height: 1;
+    padding: 0;
+    overflow: hidden;
+}
+
+.dice-item:hover {
+    transform: scale(1.08);
+}
+
+.dice-item.selected {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 8px #ffd700) brightness(1.2);
+    border: 2px solid #ffd700;
+    background: rgba(255, 215, 0, 0.12);
+    z-index: 2;
+}
+
+.dice-item.used {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+/* Bottom-row bonus dice: dimmed by default, lit when condition met */
+.dice-item.bonus-dice {
+    opacity: 0.25;
+    cursor: default;
+    border: 1px dashed rgba(255, 215, 0, 0.3);
+    border-radius: 4px;
+    background: rgba(255, 215, 0, 0.04);
+    pointer-events: none;
+}
+
+.dice-item.bonus-dice.active {
+    opacity: 1;
+    cursor: pointer;
+    border: 1px solid #ffd700;
+    background: rgba(255, 215, 0, 0.15);
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+    pointer-events: auto;
+}
+
+/* Column 3: Shop conversion grid */
+.shop-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.shop-title {
+    font-weight: 600;
+    color: #667eea;
+    font-size: clamp(0.6em, 0.8vw, 0.8em);
+    text-align: center;
+    margin: 0;
+    flex-shrink: 0;
+    display: none;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2px;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+}
+
+.conversion-slot {
+    background: rgba(50, 80, 150, 0.4);
+    border: 1px solid #667eea;
+    border-radius: 3px;
+    padding: 2px;
+    padding-left: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-direction: row;
+    gap: 2px;
+    overflow: hidden;
+    min-height: 0;
+    min-width: 0;
+    position: relative;
+}
+
+.conversion-slot:hover {
+    background: rgba(102, 126, 234, 0.3);
+    transform: translateY(-1px);
+}
+
+.conversion-slot.selection-active {
+    border-color: #ffd700;
+    background: rgba(255, 215, 0, 0.18);
+    box-shadow: 0 0 14px rgba(255, 215, 0, 0.35);
+}
+
+.conversion-from {
+    font-size: clamp(1em, 2vw, 1.75em);
+    line-height: 1;
+    flex-shrink: 0;
+    text-align: left;
+    align-items: flex-start;
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 40px;
+}
+
+.conversion-from.small {
+    font-size: 1.5vw !important;
+    width: 40px;
+}
+
+
+.conversion-to {
+    font-size: clamp(0.75em, 1.4vw, 1.25em);
+    opacity: 0.9;
+    line-height: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    margin-left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.converted-dice-icon {
+    position: absolute;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    font-size: 1.3vw;
+    filter: drop-shadow(0 0 4px #ffd700) brightness(1.2);
+    border-radius: 3px;
+    background: rgba(255, 215, 0, 0.10);
+    padding: 0 0px;
+}
+
+/* ===== HAND ROW ===== */
+.hand-row-single {
+    background: rgba(0, 0, 0, 0.5);
+    border: 1.5px solid #667eea;
+    border-radius: 8px;
+    padding: 0.5% 0.6%;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.hand-title {
+    font-weight: 600;
+    color: #667eea;
+    font-size: clamp(0.7em, 0.9vw, 0.85em);
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.hand-cards {
+    display: flex;
+    gap: 0.5%;
+    flex: 1;
+    overflow-x: auto;
+    overflow-y: hidden;
+    align-items: stretch;
+    min-height: 0;
+}
+
+/* Cards: width based on viewport so they scale */
+.hand-card {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 6px;
+    padding: 4px 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    justify-content: flex-start;
+    width: clamp(50px, 6.5vw, 90px);
+    flex-shrink: 0;
+    overflow: hidden;
+    align-self: stretch;
+    position: relative;
+}
+
+.hand-card:hover {
+    border-color: #ffd700;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.5);
+}
+
+.hand-card.discard-mode-active {
+    border-color: rgba(255, 215, 0, 0.9);
+    box-shadow: 0 0 16px rgba(255, 215, 0, 0.22);
+}
+
+.hand-card.discard-mode-active:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.35);
+}
+
+.hand-card.discard-selected {
+    border-color: #ffd700;
+    background: linear-gradient(135deg, #8f6a13, #c58a16);
+    box-shadow: 0 0 18px rgba(255, 215, 0, 0.45);
+}
+
+.discard-order-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: #ffd700;
+    color: #1a1a2e;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+    box-shadow: 0 0 8px rgba(255, 215, 0, 0.45);
+}
+
+.card-name {
+    font-weight: 600;
+    font-size: clamp(0.55em, 0.7vw, 0.75em);
+    color: white;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: none;
+}
+
+.card-cost {
+    font-size: clamp(0.55em, 0.7vw, 0.7em);
+    opacity: 0.8;
+    display: none;
+}
+
+.card-resources {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+    font-size: clamp(0.6em, 0.8vw, 0.75em);
+        margin-left: 0;
+        margin-right: 1px;
+        float: right;
+        display: inline-block;
+        filter: drop-shadow(0 0 4px #ffd700) brightness(1.2);
+        border-radius: 3px;
+        background: rgba(255, 215, 0, 0.10);
+        padding: 0 2px;
+        font-size: 1.5vw;
+    line-height: 1.2;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.card-dice {
+    text-align: center;
+    font-size: clamp(0.7em, 1vw, 0.85em);
+    margin-top: auto;
+    animation: pulse 1.5s infinite;
+    flex-shrink: 0;
+}
+
+/* ===== SUMMONED CREATURES COLUMN ===== */
+.summon-area-vertical {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1.5px solid #ffd700;
+    border-radius: 10px;
+    padding: 0.5% 0.6%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5%;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.summoned-title {
+    font-weight: 600;
+    color: #ffd700;
+    font-size: clamp(0.7em, 0.9vw, 0.85em);
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.summoned-creatures {
+    flex: 1;
+    overflow: auto;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-auto-rows: calc((100% - 6px) / 2);
+    gap: 6px;
+    align-content: start;
+    min-height: 0;
+}
+
+.summoned-card {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    align-self: stretch;
+    padding: 4px 3px;
+    overflow: hidden;
+}
+
+.summoned-card .card-effect {
+    overflow: hidden;
+    font-size: clamp(0.5em, 0.65vw, 0.65em);
+    line-height: 1.15;
+}
+
+.summoned-card .card-types {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.card-name-stars {
+    font-weight: 700;
+    font-size: clamp(0.55em, 0.72vw, 0.8em);
+    line-height: 1.15;
+    text-align: center;
+    overflow: hidden;
+}
+
+.card-types {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    font-size: clamp(0.45em, 0.6vw, 0.62em);
+}
+
+.type-tag {
+    background: rgba(20, 20, 50, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    padding: 1px 4px;
+    line-height: 1.2;
+}
+
+.card-effect {
+    font-size: clamp(0.5em, 0.65vw, 0.68em);
+    line-height: 1.15;
+    overflow: hidden;
+}
+
+/* ===== CARD TOOLTIP ===== */
+.card-tooltip {
+    position: fixed;
+    background: rgba(20, 20, 50, 0.96);
+    border: 2px solid #ffd700;
+    border-radius: 6px;
+    padding: clamp(8px, 1vh, 12px) clamp(10px, 1.2vw, 14px);
+    z-index: 1000;
+    min-width: clamp(160px, 18vw, 200px);
+    max-width: clamp(200px, 22vw, 280px);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.4), inset 0 0 20px rgba(255, 215, 0, 0.05);
+    font-size: clamp(0.7em, 0.9vw, 0.85em);
+    pointer-events: none;
+    color: #fff;
+    border-left: 4px solid #ffd700;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.tooltip-name {
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #ffd700;
+    margin-bottom: 0.5em;
+    text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+}
+
+.tooltip-section {
+    margin: 4px 0;
+    padding: 4px 6px;
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 4px;
+    font-size: 0.9em;
+}
+
+.tooltip-label {
+    color: #aaa;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+/* ===== MODAL ===== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    color: #333;
+    padding: clamp(20px, 3vw, 40px);
+    border-radius: 12px;
+    max-width: min(500px, 90vw);
+    width: 100%;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.modal-content h2 {
+    font-size: clamp(1.3em, 2.5vw, 2em);
+    color: #667eea;
+    margin-bottom: 0.6em;
+}
+
+.modal-content p {
+    font-size: clamp(0.9em, 1.3vw, 1.1em);
+    margin-bottom: 1em;
+    color: #666;
+}
+
+.modal-content button {
+    padding: clamp(8px, 1vh, 12px) clamp(16px, 2vw, 24px);
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: clamp(0.85em, 1.1vw, 1em);
+}
+
+.modal-content button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* ===== SCROLLBARS ===== */
+::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(102, 126, 234, 0.1);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.7; }
+}
+
+/* ===== HIDE DEPRECATED LAYOUTS ===== */
+.action-row,
+.combined-row,
+.hand-row,
+.startup-wrapper,
+.startup-banner {
+    display: none !important;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+@media (max-width: 1024px) {
+    .middle-row {
+        grid-template-columns: 18% 1fr;
+    }
+
+    .action-row-3 {
+        grid-template-columns: 9% 13% 1fr;
+    }
+
+    .main-left {
+        width: 58%;
+    }
+}
+
+@media (max-width: 768px) {
+    .game-screen {
+        grid-template-rows: 6% 40% 1fr;
+    }
+
+    .middle-row {
+        grid-template-columns: 22% 1fr;
+    }
+
+    .main-game-flex {
+        flex-direction: column;
+    }
+
+    .main-left {
+        width: 100%;
+        flex-shrink: 1;
+        height: 60%;
+    }
+
+    .summon-area-vertical {
+        width: 100%;
+        height: 40%;
+    }
+
+    .startup-content {
+        max-width: 92vw;
+    }
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>🎮 Creature Caravan - Board Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Startup Screen -->
+    <div id="startupScreen" class="startup-screen">
+        <!-- Full-screen background image -->
+        <img src="src/bia.png" alt="Creature Caravan" class="startup-bg">
+        <!-- Dark gradient overlay -->
+        <div class="startup-overlay"></div>
+        <!-- Content panel over the image -->
+        <div class="startup-content">
+            <h1>🎮 CREATURE CARAVAN</h1>
+            <p>Turn-Based Strategy Board Game</p>
+            <p style="opacity: 0.8;">Collect Resources • Summon Creatures • Reach the Trophy</p>
+
+            <!-- Connection Mode -->
+            <div class="selector-group">
+                <h3>Connection Mode:</h3>
+                <div class="button-group">
+                    <button class="mode-btn active" onclick="setConnectionMode('offline')">
+                        📱 Offline
+                    </button>
+                    <button class="mode-btn" onclick="setConnectionMode('online')">
+                        🌐 Online
+                    </button>
+                </div>
+            </div>
+
+            <!-- Number of Players -->
+            <div class="selector-group">
+                <h3>Number of Players:</h3>
+                <div class="player-count-selector">
+                    <button class="count-btn active" onclick="setPlayerCount(1)">1</button>
+                    <button class="count-btn" onclick="setPlayerCount(2)">2</button>
+                    <button class="count-btn" onclick="setPlayerCount(3)">3</button>
+                    <button class="count-btn" onclick="setPlayerCount(4)">4</button>
+                    <button class="count-btn" onclick="setPlayerCount(5)">5</button>
+                    <button class="count-btn" onclick="setPlayerCount(6)">6</button>
+                </div>
+            </div>
+
+            <!-- Difficulty Selector (only for 1 player) -->
+            <div class="selector-group" id="difficultySelector" style="display: none;">
+                <h3>Select Difficulty:</h3>
+                <select id="difficulty">
+                    <option value="easy">Easy</option>
+                    <option value="normal" selected>Normal</option>
+                    <option value="hard">Hard</option>
+                </select>
+            </div>
+
+            <button class="btn-start" onclick="startGame()">START GAME</button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div id="gameScreen" class="game-screen" style="display: none;">
+        <!-- ROW 1: Header -->
+        <header class="header-row">
+            <div class="header-content">
+                <h1>🎮 CREATURE CARAVAN</h1>
+                <div id="roundInfo">Round 1 / 15</div>
+                <button class="btn-menu" onclick="quitGame()">☰ MENU</button>
+            </div>
+        </header>
+
+        <!-- ROW 2: Player Info & Map (50% height) -->
+        <div class="middle-row">
+            <!-- Left Column: Player Info -->
+            <div class="player-info-container">
+                <div class="players-scroll">
+                    <div id="playersPanel" class="players-panel"></div>
+                </div>
+            </div>
+
+            <!-- Right Column: Map -->
+            <div class="map-container">
+                <canvas id="mapCanvas"></canvas>
+            </div>
+        </div>
+
+        <!-- ROW 3 + 4: Game Actions & Summoned Creatures -->
+        <div class="action-hand-wrapper">
+            <div class="main-game-flex">
+                <div class="main-left">
+                    <div class="action-row-3">
+                        <div class="action-col roll-col">
+                            <button id="rollBtn" class="btn-roll" onclick="game.rollDice()">
+                                <span class="roll-icon">🎲</span>
+                                <span class="roll-text">ROLL</span>
+                            </button>
+                            <button id="endTurnBtn" class="btn-end-turn" onclick="game.endTurn()">
+                                <span class="end-turn-text">END</span>
+                            </button>
+                        </div>
+                        <div class="action-col dice-col">
+                            <div class="dice-area" id="diceArea"></div>
+                        </div>
+                        <div class="action-col shop-col">
+                            <div class="shop-title">Conversion</div>
+                            <div class="shop-grid" id="shopGrid"></div>
+                        </div>
+                    </div>
+                    <div class="hand-row-single">
+                        <div class="hand-title">Hand Cards</div>
+                        <div class="hand-cards" id="handCards"></div>
+                    </div>
+                </div>
+                <div class="summon-area-vertical">
+                    <div class="summoned-title">Summoned</div>
+                    <div class="summoned-creatures" id="summonedCreatures"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card Tooltip -->
+        <div id="cardTooltip" class="card-tooltip" style="display: none;"></div>
+
+        <!-- Win Modal -->
+        <div id="winModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <h2 id="winTitle"></h2>
+                <p id="winMessage"></p>
+                <button onclick="quitGame()" class="btn-start">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
